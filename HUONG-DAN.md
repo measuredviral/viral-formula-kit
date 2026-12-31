@@ -18,7 +18,7 @@ Mở thư mục này trong Claude Code rồi nhắn:
 
 > Phân tích kênh @tenkenh
 
-> Quét ngách "3d animation tutorial"
+> Quét ngách "history documentary"
 
 Claude chạy tool, đọc số liệu và hình, rồi viết `formula.md`.
 

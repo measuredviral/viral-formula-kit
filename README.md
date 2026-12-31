@@ -25,7 +25,7 @@ Or only collect the numbers:
 ```sh
 ./formula video "https://www.youtube.com/watch?v=..."
 ./formula channel @handle
-./formula niche "3d animation tutorial"
+./formula niche "history documentary"
 ```
 
 Add `--lang vi` for Vietnamese reports.
