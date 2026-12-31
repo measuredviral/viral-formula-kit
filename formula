@@ -1,0 +1,6 @@
+#!/bin/sh
+# Entry point. Uses the kit's own .venv when it exists, else the system Python.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PY="$DIR/.venv/bin/python"
+[ -x "$PY" ] || PY=python3
+PYTHONPATH="$DIR" exec "$PY" -m formula_kit "$@"
