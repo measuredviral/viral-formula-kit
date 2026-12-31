@@ -2,8 +2,6 @@
 
 Paste a YouTube link. Get the numbers behind it, then let Claude turn them into a formula you can use for your own idea.
 
-[Hướng dẫn tiếng Việt](HUONG-DAN.md)
-
 ## Install
 
 ```sh
@@ -27,8 +25,6 @@ Or only collect the numbers:
 ./formula channel @handle
 ./formula niche "history documentary"
 ```
-
-Add `--lang vi` for Vietnamese reports.
 
 | Command | What you get |
 |---|---|

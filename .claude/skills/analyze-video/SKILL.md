@@ -7,7 +7,7 @@ description: Work out why one YouTube video works and turn it into a reusable fo
 
 1. Run `./formula video "<link>"` (about 10–60 s). It prints the path of `report.md`. If tools are missing, run `./setup.sh`.
 2. Read `report.md`, `transcript.txt`, and look at `thumbnail.jpg`, `hook.jpg` and `overview.jpg`. If "Could not be measured" lists something, say so in the result and never fill the gap by guessing.
-3. Write `formula.md` in the same folder, in the language of `report.md`, with these sections:
+3. Write `formula.md` in the same folder, in the language the user writes in, with these sections:
 
    - **In one sentence**: what the viewer is promised and why they stay.
    - **Facts**: only what the report, transcript or pictures show, each with a time or number.

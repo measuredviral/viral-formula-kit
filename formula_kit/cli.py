@@ -1,4 +1,4 @@
-import argparse, csv, json, os, re, shutil, sys, time
+import argparse, csv, json, re, shutil, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -150,7 +150,7 @@ def cmd_video(a):
         "problems": problems,
     }
     info_file.unlink()
-    save(folder, facts, report.video(facts, folder, a.lang))
+    save(folder, facts, report.video(facts, folder))
 
 
 def channel_root(url):
@@ -249,7 +249,7 @@ def cmd_channel(a):
                 # a leading apostrophe keeps spreadsheet apps from running a title as a formula
                 title = "'" + r["title"] if r["title"][:1] in "=+-@" else r["title"]
                 w.writerow([kind, n, r["id"], title, r["views"], round(r["outlier"] or 0, 2), r["duration"]])
-    save(folder, facts, report.channel(facts, a.lang))
+    save(folder, facts, report.channel(facts))
 
 
 def cmd_niche(a):
@@ -273,7 +273,7 @@ def cmd_niche(a):
     folder.mkdir(parents=True, exist_ok=True)
     facts = {"type": "niche", "query": a.query, "measured_at": datetime.now().isoformat(timespec="minutes"),
              "results": sorted(rows, key=lambda r: (-(r["outlier"] or 0), -r["views"]))}
-    save(folder, facts, report.niche(facts, a.lang))
+    save(folder, facts, report.niche(facts))
 
 
 def cmd_doctor(a):
@@ -290,14 +290,6 @@ def cmd_doctor(a):
     sys.exit(0 if ok else 1)
 
 
-def default_lang():
-    try:
-        lang = json.loads((f.ROOT / "config.json").read_text())["lang"]
-    except (OSError, ValueError, KeyError):
-        lang = os.environ.get("FORMULA_LANG", "en")
-    return lang if lang in ("en", "vi") else "en"
-
-
 def main():
     p = argparse.ArgumentParser(prog="formula", description="Measure why a YouTube video or channel works.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -312,8 +304,6 @@ def main():
     n.add_argument("query")
     n.add_argument("--limit", type=int, default=30)
     n.add_argument("--channels", type=int, default=12, help="how many channels get a baseline")
-    for s in (v, c, n):
-        s.add_argument("--lang", choices=["en", "vi"], default=default_lang())
     sub.add_parser("doctor", help="check the tools")
     a = p.parse_args()
     try:

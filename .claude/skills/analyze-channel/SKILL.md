@@ -7,7 +7,7 @@ description: Work out why a YouTube channel grows, or find promising videos in a
 
 1. Run `./formula channel "<link or @handle>"`. It prints the path of `report.md`; `videos.csv` lists every video read.
 2. Read the report. Pick two or three winners and one loser **of the same kind and similar age**, and run `./formula video` on each. The loser matters: without it, habits get mistaken for causes.
-3. Write `formula.md` in the channel folder, in the language of the report:
+3. Write `formula.md` in the channel folder, in the language the user writes in:
 
    - **In one sentence**: who it is for and what it repeatedly delivers.
    - **Facts**: median, outliers, upload rate, turning point.
